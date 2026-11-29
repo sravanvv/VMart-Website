@@ -1,94 +1,114 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FaBars, FaClock, FaTimes } from "react-icons/fa";
+import { anniversaryOfferPeriod } from "../data/anniversaryOffers";
+
+const offerStartsAt = new Date(anniversaryOfferPeriod.startsAt).getTime();
+const offersEndAt = new Date(anniversaryOfferPeriod.endsAt).getTime();
+
+const OfferCountdown = () => {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      const currentTime = Date.now();
+      setNow(currentTime);
+
+      if (currentTime >= offersEndAt) {
+        window.clearInterval(intervalId);
+      }
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  const isUpcoming = now < offerStartsAt;
+  const targetTime = isUpcoming ? offerStartsAt : offersEndAt;
+
+  if (!isUpcoming && now >= offersEndAt) {
+    return null;
+  }
+
+  const remaining = targetTime - now;
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const label = isUpcoming ? "Offers start in" : "Offers end in";
+
+  return (
+    <a
+      className="nav-countdown"
+      href="/#offers"
+      aria-label={`${label} ${days} days, ${hours} hours, and ${minutes} minutes`}
+    >
+      <FaClock aria-hidden="true" />
+      <span className="nav-countdown__label">{label}</span>
+      <strong className="nav-countdown__time">
+        <span>{days}d</span> <span>{String(hours).padStart(2, "0")}h</span>
+        <span className="nav-countdown__minutes">
+          {" "}
+          {String(minutes).padStart(2, "0")}m
+        </span>
+      </strong>
+    </a>
+  );
+};
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  // Toggle mobile menu
-  const toggleMenu = () => setIsOpen(!isOpen);
-
-  // Scroll effect for background color
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true); // Change state if scrolled more than 50px
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav
-      className={`${
-        scrolled
-          ? "bg-gradient-to-r from-blue-800 via-teal-600 to-green-500 shadow-lg"
-          : "bg-gradient-to-r from-purple-700 via-pink-500 to-yellow-400"
-      } transition-all duration-300 ease-in-out sticky top-0 z-50`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="text-white text-2xl font-extrabold tracking-wider drop-shadow-lg">
-              🌟 V Mart
-            </div>
-          </Link>
+    <header className="site-header">
+      <nav className="nav-wrap" aria-label="Main navigation">
+        <Link className="brand" to="/" onClick={closeMenu}>
+          <span className="brand__mark" aria-hidden="true">
+            V
+          </span>
+          <span className="brand__text">
+            <strong>V Mart</strong>
+            <small>Your neighbourhood store</small>
+          </span>
+        </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden sm:flex space-x-6 text-white font-semibold text-lg">
-            <Link
-              to="/"
-              className="hover:text-yellow-200 transition duration-300"
-            >
-              Home
-            </Link>
-            <Link
-              to="/about"
-              className="hover:text-yellow-200 transition duration-300"
-            >
-              About
-            </Link>
-            {/* <Link
-              to="/admin"
-              className="hover:text-yellow-200 transition duration-300"
-            >
-              Admin
-            </Link> */}
-          </div>
+        <OfferCountdown />
 
-          {/* Mobile Menu Toggle */}
-          <div className="sm:hidden">
-            <button onClick={toggleMenu} className="text-white text-2xl focus:outline-none">
-              {isOpen ? <FaTimes /> : <FaBars />}
-            </button>
-          </div>
-        </div>
-      </div>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <FaTimes /> : <FaBars />}
+        </button>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="sm:hidden bg-gradient-to-br from-teal-600 via-blue-400 to-green-300 p-4 space-y-4 text-center font-semibold text-white shadow-md rounded-b-2xl transition-all duration-300 ease-in-out">
-          <Link to="/" onClick={() => setIsOpen(false)} className="block hover:text-pink-500">
-            Home
-          </Link>
-          <Link to="/about" onClick={() => setIsOpen(false)} className="block hover:text-pink-500">
+        <div className={`nav-links${isOpen ? " nav-links--open" : ""}`}>
+          <a href="/#offers" onClick={closeMenu}>
+            Offers
+          </a>
+          <a href="/#visit" onClick={closeMenu}>
+            Visit us
+          </a>
+          <NavLink
+            to="/about"
+            onClick={closeMenu}
+            className={({ isActive }) => (isActive ? "is-current" : "")}
+          >
             About
-          </Link>
-          {/* <Link to="/admin" onClick={() => setIsOpen(false)} className="block hover:text-pink-500">
-            Admin
-          </Link> */}
+          </NavLink>
+          <a
+            className="nav-cta"
+            href="https://wa.me/919441156698?text=Hi%20V%20Mart%2C%20please%20share%20your%20latest%20offers."
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMenu}
+          >
+            Ask on WhatsApp
+          </a>
         </div>
-      )}
-    </nav>
+      </nav>
+    </header>
   );
 };
 

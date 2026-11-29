@@ -1,82 +1,99 @@
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaClock } from "react-icons/fa";
+import {
+  FaInstagram,
+  FaMapMarkerAlt,
+  FaPhoneAlt,
+  FaWhatsapp,
+} from "react-icons/fa";
 
-const About = () => {
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-yellow-50 via-pink-50 to-purple-50 p-6">
-      <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold bg-gradient-to-r from-purple-600 via-pink-500 to-yellow-500 text-transparent bg-clip-text mb-2">
-            About V Mart
-          </h1>
-          <p className="text-gray-700 text-lg">
-            Where quality meets affordability – your trusted everyday supermarket!
-          </p>
-        </div>
+const About = () => (
+  <main className="about-page">
+    <section className="about-intro">
+      <p className="eyebrow">A local store with a lot to celebrate</p>
+      <h1>Rooted in Porumamilla. Here for your everyday.</h1>
+      <p>
+        V Mart Supermarket, formerly{" "}
+        <strong>Muni Rathnamaiah General Stores</strong>, continues over{" "}
+        <strong>30 years</strong> of serving Porumamilla. We’re your
+        neighbourhood stop for groceries, household essentials and everyday
+        favourites, and we’re celebrating our second anniversary with special
+        seasonal offers and regular monthly savings.
+      </p>
+    </section>
 
-        {/* Description */}
-        <div className="bg-white shadow-lg rounded-2xl p-6 mb-8">
-          <p className="text-gray-800 text-md leading-relaxed">
-            V Mart is dedicated to offering unbeatable deals on daily essentials – from groceries to personal care items. 
-            With a mission to make your shopping easier and more budget-friendly, we hand-pick the best offers just for you.
-            Our deals are updated regularly, so be sure to check in often!
-          </p>
-        </div>
+    <section className="about-grid" aria-label="V Mart store information">
+      <article className="about-card">
+        <FaMapMarkerAlt aria-hidden="true" />
+        <h2>Come by the store</h2>
+        <p>
+          Main Road, Near Desai Mahal,
+          <br />
+          Porumamilla, Kadapa District,
+          <br />
+          Andhra Pradesh, India.
+        </p>
+        <p>
+          Store owner: <strong>Muni Rathnamaiah</strong>
+        </p>
+        <a
+          href="https://maps.google.com/?q=V+Mart+Main+Road+Porumamilla"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open Google Maps
+        </a>
+      </article>
 
-        {/* Info Cards */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {/* Address */}
-          <div className="bg-pink-100 p-6 rounded-xl shadow-md">
-            <h2 className="text-xl font-semibold flex items-center gap-2 mb-2 text-pink-800">
-              <FaMapMarkerAlt /> Our Location
-            </h2>
-            <p className="text-gray-800">
-              V Mart Supermarket<br />
-              10-102, Main Road, Porumamilla,<br />
-              Kadapa Dt, Andhrapradesh - 516193<br />
-              India
-            </p>
-          </div>
+      <article className="about-card">
+        <FaPhoneAlt aria-hidden="true" />
+        <h2>Need to check an offer?</h2>
+        <p>Call or message us and we’ll be happy to help.</p>
+        <a href="tel:+919441156698">+91 94411 56698</a>
+        <a href="tel:+918074615575">+91 80746 15575</a>
+      </article>
 
-          {/* Contact */}
-          <div className="bg-purple-100 p-6 rounded-xl shadow-md">
-            <h2 className="text-xl font-semibold flex items-center gap-2 mb-2 text-purple-800">
-              <FaPhoneAlt /> Contact Us
-            </h2>
-            <p className="text-gray-800">
-            Phone/Message: <a href="" className="text-purple-600 underline">+91 9441156698</a><br />
-              {/* Email: <a href="mailto:support@discountmart.in" className="text-purple-600 underline">support@discountmart.in</a> */}
-            </p>
-          </div>
-        </div>
+      <article className="about-card">
+        <FaWhatsapp aria-hidden="true" />
+        <h2>Stay in the loop</h2>
+        <p>Ask about products and keep up with the latest store offers.</p>
+        <a
+          href="https://wa.me/919441156698"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Message us on WhatsApp
+        </a>
+        <a
+          href="https://www.instagram.com/vmart_pml/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <FaInstagram aria-hidden="true" /> Follow @vmart_pml
+        </a>
+      </article>
+    </section>
 
-        {/* Hours */}
-        <div className="bg-yellow-100 p-6 rounded-xl shadow-md mb-8">
-          <h2 className="text-xl font-semibold flex items-center gap-2 mb-3 text-yellow-800">
-            <FaClock /> Opening Hours
-          </h2>
-          <ul className="text-gray-800">
-            <li>Monday – Saturday: 6.30:00 AM – 10:00 PM</li>
-            <li>Sunday: 7:00 AM – 9:00 PM</li>
-          </ul>
-        </div>
-
-        {/* Google Map */}
-        <div className="rounded-xl overflow-hidden shadow-lg">
-          <iframe
-            title="Store Location"
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11941.24933500717!2d78.9902667!3d15.0021062!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb497b835c16df3%3A0xd043cc2149c34127!2sV%20Mart!5e0!3m2!1sen!2sin!4v1678262769120!5m2!1sen!2sin"
-            width="100%"
-            height="400"
-            style={{ border: 0 }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+    <section className="map-card" aria-label="Map to V Mart">
+      <div className="map-card__copy">
+        <p className="eyebrow">Find your way</p>
+        <h2>See you soon at V Mart</h2>
+        <p>Main Road, Near Desai Mahal, Porumamilla.</p>
+        <a
+          className="button button--primary"
+          href="https://maps.google.com/?q=V+Mart+Main+Road+Porumamilla"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Get directions
+        </a>
       </div>
-    </div>
-  );
-};
+      <iframe
+        title="Map showing V Mart in Porumamilla"
+        src="https://maps.google.com/maps?q=V%20Mart%20Main%20Road%20Porumamilla&output=embed"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </section>
+  </main>
+);
 
 export default About;
