@@ -1159,6 +1159,10 @@
     right: 9%;
   }
 
+  .hero__spark--two {
+    display: none;
+  }
+
   .offer-strip {
     width: calc(100% - 42px);
     min-height: 0;
